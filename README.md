@@ -4,9 +4,23 @@ A [Hermes Agent](https://github.com/NousResearch/hermes-agent) plugin that repor
 
 The first terminal that uses those reports is herdr-core, the engine under the [Herdr](https://herdr.dev) desktop app and the Herdr phone app. With this plugin, a Hermes session in a Herdr terminal shows up as an agent with a status (idle, working, needs you, done) on the desktop and on the phone, the same way Claude Code and Codex do. Without it, Herdr shows Hermes as a plain shell.
 
+## Hermes 0.23.4 and newer: you do not need this plugin
+
+Hermes Agent 0.23.4 and later send OSC 7501 reports themselves, from both the classic CLI and the Ink interface (`hermes --tui`). The setting is `display.program_status` and it is on by default, so there is nothing to install or enable.
+
+If you are on 0.23.4 or newer and already use this plugin, disable it in each profile where you installed it, so that only Hermes reports status to the terminal:
+
+```sh
+hermes -p <profile> plugins disable hermes-program-status
+```
+
+Then start a new `hermes` session in a Herdr terminal and check it with `hc ls` (see [Check that it works](#check-that-it-works)). To remove the plugin as well, see [Uninstall](#uninstall).
+
+The rest of this page applies to Hermes 0.23.1 to 0.23.3.
+
 ## Why it exists
 
-Herdr lists a terminal as an agent only when the program in it sends OSC 7501 reports. Hermes does not send them yet. The Hermes integration that Herdr installs (`herdr integration install hermes`) talks to the older Herdr TUI and never fires in herdr-core terminals ([herdr-app#358](https://github.com/herdrdev/herdr-app/issues/358)).
+Herdr lists a terminal as an agent only when the program in it sends OSC 7501 reports. Hermes versions before 0.23.4 do not send them. The Hermes integration that Herdr installs (`herdr integration install hermes`) talks to the older Herdr TUI and never fires in herdr-core terminals ([herdr-app#358](https://github.com/herdrdev/herdr-app/issues/358)).
 
 A plugin cannot simply write to its terminal either. When Hermes runs its gateway, the `hermes` CLI is a viewer: every turn, tool call, approval and question runs in the gateway process, which has no terminal. Plugin hooks fire there.
 
@@ -29,7 +43,7 @@ Approvals decided by Hermes's "smart" approval model do not count as blocked, be
 
 ## Requirements
 
-- Hermes Agent 0.23.1 or newer, using the classic CLI (`hermes`). The Ink interface (`hermes --tui`) is not covered.
+- Hermes Agent 0.23.1 to 0.23.3, using the classic CLI (`hermes`). Newer versions report status natively; see above. The Ink interface (`hermes --tui`) is not covered.
 - macOS or Linux. Windows is not supported.
 - A terminal that consumes OSC 7501. By default the plugin reports only inside herdr-core terminals (those started by the Herdr desktop app or `hc`). See Settings to report in other terminals.
 
@@ -143,9 +157,9 @@ hermes plugins remove hermes-program-status
 
 (add `-p <profile>` for named profiles).
 
-## Toward a native fix
+## Native support
 
-The cleanest long-term answer is for Hermes to send OSC 7501 itself from the CLI, which already receives every turn, approval and question event from the gateway. This plugin is meant as a working stopgap and a reference for that change. Once Hermes reports status natively, uninstall it.
+The cleanest long-term answer was for Hermes to send OSC 7501 itself from the CLI, which already receives every turn, approval and question event from the gateway. Hermes 0.23.4 does exactly that. This plugin remains for older versions; on 0.23.4 or newer, disable or uninstall it.
 
 ## Contributing
 

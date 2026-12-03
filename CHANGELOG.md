@@ -4,6 +4,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 
 ## Unreleased
 
+### Changed
+
+- The README and agent installation guide now say that Hermes 0.23.4 and newer report OSC 7501 status natively, so the plugin is only for Hermes 0.23.1 to 0.23.3. Users on newer versions are told to disable it.
+
 ### Added
 
 - A copy-and-paste installation prompt in the README, a profile-aware agent installation guide with approval checkpoints, and a next-steps note displayed by the Hermes installer.

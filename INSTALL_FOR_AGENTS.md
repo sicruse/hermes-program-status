@@ -24,6 +24,8 @@ hermes profile list
 
 Stop if Hermes is missing, older than 0.23.1, or the computer is not running macOS or Linux. Explain the unmet requirement without installing or upgrading anything.
 
+Also stop if Hermes is 0.23.4 or newer. Those versions report OSC 7501 status natively (setting `display.program_status`, on by default), so this plugin is not needed and would only duplicate the reports. Tell the person so. If the plugin is already enabled in any of their profiles, offer to disable it there with `hermes -p <profile> plugins disable hermes-program-status`, and wait for their approval before doing it.
+
 This plugin supports the classic `hermes` CLI in Herdr desktop app terminals, not `hermes --tui`. It does not install Herdr or set up the phone connection. If those are missing, explain the gap and keep this task scoped to the plugin.
 
 ## 2. Choose profiles and inspect existing plugins
